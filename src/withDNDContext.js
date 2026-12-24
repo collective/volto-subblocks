@@ -12,12 +12,12 @@ import {
   verticalListSortingStrategy,
   sortableKeyboardCoordinates,
 } from '@dnd-kit/sortable';
+import getSubblockId from './subblockId';
 
 const withDNDContext = (Component) => {
   const DNDComponent = (props) => {
-    const items = (props.data?.subblocks || []).map(
-      (subblock, index) => subblock.id || `subblock-${index}`,
-    );
+    // The same list that onMoveSubblock of SubblocksEdit reorders.
+    const items = (props.data?.subblocks || []).map(getSubblockId);
 
     const sensors = useSensors(
       useSensor(PointerSensor),
@@ -31,15 +31,13 @@ const withDNDContext = (Component) => {
         return;
       }
 
-      const fromIndex = active.data.current?.index;
-      const toIndex = over.data.current?.index;
+      // Positions in items, not the index props of the subblocks: an add-on
+      // may render the subblocks in another order than data.subblocks.
+      const fromIndex = items.indexOf(active.id);
+      const toIndex = items.indexOf(over.id);
       const onMoveSubblock = active.data.current?.onMoveSubblock;
 
-      if (
-        typeof fromIndex === 'number' &&
-        typeof toIndex === 'number' &&
-        onMoveSubblock
-      ) {
+      if (fromIndex >= 0 && toIndex >= 0 && onMoveSubblock) {
         onMoveSubblock(fromIndex, toIndex);
       }
     };

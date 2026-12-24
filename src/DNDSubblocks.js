@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import getSubblockId from './subblockId';
 
 export const injectDNDSubblocks = (Component) => {
   const DNDSubblocks = (props) => {
@@ -13,11 +14,9 @@ export const injectDNDSubblocks = (Component) => {
       transition,
       isDragging,
     } = useSortable({
-      // Must match the items of the SortableContext in withDNDContext.
-      id: props.data?.id || `subblock-${props.index}`,
+      id: getSubblockId(props.data, props.index),
       data: {
         type: 'subblock',
-        index: props.index,
         onMoveSubblock: props.onMoveSubblock,
       },
     });

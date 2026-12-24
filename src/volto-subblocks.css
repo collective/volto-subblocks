@@ -19,21 +19,6 @@
     cursor: grabbing;
 }
 
-.volto-subblocks-wrapper .hovered {
-    position: relative;
-}
-
-.volto-subblocks-wrapper .hovered::after {
-    position: absolute;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.05);
-    content: ' ';
-}
-
 .volto-subblocks-wrapper .dragsubblock:hover {
     color: #007eb1;
 }
