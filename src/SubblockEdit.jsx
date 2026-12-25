@@ -45,9 +45,6 @@ class SubblockEdit extends Component {
     }
 
     */
-
-    if (!__SERVER__) {
-    }
   }
 
   /**

@@ -1,0 +1,7 @@
+# Only resolve package versions that have been published for at least 3 days
+# (in minutes), like Volto does.
+minimumReleaseAge: 4320
+
+# Packages allowed (true) or not (false) to run their build scripts.
+allowBuilds:
+  core-js: false

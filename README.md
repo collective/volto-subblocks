@@ -168,6 +168,19 @@ Properties:
 </Subblock>
 ```
 
+## Development
+
+Install the dependencies with [pnpm](https://pnpm.io/), then run the tests, the linter and Prettier:
+
+```shell
+pnpm install
+pnpm test
+pnpm lint
+pnpm prettier
+```
+
+GitHub Actions runs the same commands on every pull request.
+
 ## Authors
 
 This product was developed by **RedTurtle Technology** team.

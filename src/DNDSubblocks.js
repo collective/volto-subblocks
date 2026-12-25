@@ -36,7 +36,7 @@ const itemTarget = {
 };
 
 export const injectDNDSubblocks = (component) => {
-  const _DNDSubblocksConnector = (props) => {
+  const DNDSubblocksConnector = (props) => {
     const { DropTarget, DragSource } = props.reactDnd;
 
     const DNDSubblocks = React.useMemo(
@@ -57,5 +57,5 @@ export const injectDNDSubblocks = (component) => {
 
     return <DNDSubblocks {...props} />;
   };
-  return injectLazyLibs('reactDnd')(_DNDSubblocksConnector);
+  return injectLazyLibs('reactDnd')(DNDSubblocksConnector);
 };

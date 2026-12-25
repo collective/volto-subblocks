@@ -10,10 +10,11 @@ const withDNDContext = (component) => {
       dndContextSingleton = DragDropContext(HTML5Backend);
     }
 
-    const DNDSubblocks = React.useMemo(() => dndContextSingleton(component), [
-      DragDropContext,
-      HTML5Backend,
-    ]);
+    // component and the singleton are set once, outside the render.
+    const DNDSubblocks = React.useMemo(
+      () => dndContextSingleton(component),
+      [],
+    );
 
     return <DNDSubblocks {...props} />;
   };
