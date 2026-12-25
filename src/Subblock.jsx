@@ -1,5 +1,5 @@
-import React from 'react'
-import cx from 'classnames'
+import React from 'react';
+import cx from 'classnames';
 
 const Subblock = ({ className, draggable = true, children, subblock }) => {
   let ret = (
@@ -21,22 +21,24 @@ const Subblock = ({ className, draggable = true, children, subblock }) => {
       onClick={subblock.onFocus}
       onKeyDown={subblock.onFocus}
       ref={(_node) => {
-        subblock.node = _node
+        subblock.node = _node;
       }}
     >
       {draggable && subblock.renderDNDButton()}
       {subblock.renderDeleteButton()}
       {children}
     </div>
-  )
+  );
 
   if (draggable) {
     if (subblock.props.connectDropTarget && subblock.props.connectDragPreview) {
-      return subblock.props.connectDropTarget(subblock.props.connectDragPreview(ret))
+      return subblock.props.connectDropTarget(
+        subblock.props.connectDragPreview(ret),
+      );
     }
   }
 
-  return ret
-}
+  return ret;
+};
 
-export default Subblock
+export default Subblock;
