@@ -27,7 +27,8 @@ In the `render()` function of this component, you have to:
 <SubblocksWrapper node={this.node}>...</SubblocksWrapper>
 ```
 
-- iterate on `this.state.subblocks` to draw subblocks.
+- iterate on `this.state.subblocks` to draw subblocks: all of them, in that order. `index` is the position of the subblock in that list; changing, deleting, selecting and moving a subblock all use it.
+  Every subblock needs an `id` that is unique within the block; `this.addSubblock()` sets one.
 - render each subblock passing this props:
   ```jsx
   <EditBlock
