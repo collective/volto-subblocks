@@ -51,7 +51,7 @@ class SubblockEdit extends Component {
   }
 
   /**
-   * Component will receive props
+   * Component did mount
    * @method componentDidMount
    * @returns {undefined}
    */

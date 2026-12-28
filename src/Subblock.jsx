@@ -20,9 +20,6 @@ const Subblock = ({ className, draggable = true, children, subblock }) => {
       onFocus={subblock.onFocus}
       onClick={subblock.onFocus}
       onKeyDown={subblock.onFocus}
-      ref={(_node) => {
-        subblock.node = _node
-      }}
     >
       {draggable && subblock.renderDNDButton()}
       {subblock.renderDeleteButton()}
