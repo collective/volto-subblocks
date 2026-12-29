@@ -24,7 +24,7 @@ In the `render()` function of this component, you have to:
 - wrap all content with 'SubblocksWrapper' component:
 
 ```jsx
-<SubblocksWrapper node={this.node}>...</SubblocksWrapper>
+<SubblocksWrapper>...</SubblocksWrapper>
 ```
 
 - iterate on `this.state.subblocks` to draw subblocks: all of them, in that order. `index` is the position of the subblock in that list; changing, deleting, selecting and moving a subblock all use it.
@@ -77,7 +77,7 @@ class Edit extends SubblocksEdit {
     }
 
     return (
-      <SubblocksWrapper node={this.node}>
+      <SubblocksWrapper>
         ...
         {this.state.subblocks.map((subblock, subindex) => (
           <EditBlock
@@ -141,15 +141,14 @@ export default React.memo(compose(injectDNDSubblocks)(EditBlock));
 It's the wrapper to use in parent component.
 Properties:
 
-- `node`: the 'node' var that will contain ref for this node.
 - `className`: to add class or classes to the wrapper.
+
+The `node` property is no longer used: it never set `this.node`, and Volto focuses the selected block itself. Passing it does no harm.
 
 #### Example
 
 ```jsx
-<SubblocksWrapper node={this.node} className="additional_class">
-  ....
-</SubblocksWrapper>
+<SubblocksWrapper className="additional_class">....</SubblocksWrapper>
 ```
 
 ### Subblock

@@ -55,27 +55,13 @@ class SubblocksEdit extends Component {
   };
 
   /**
-   * Component will receive props
+   * Component did mount
    * @method componentDidMount
    * @returns {undefined}
    */
   componentDidMount() {
-    if (this.props.selected && this.node) {
-      this.node.focus();
-    }
     if (this.state.subblocks.length === 0) {
       this.addSubblock();
-    }
-  }
-
-  /**
-   * Component will receive props
-   * @method componentWillUnmount
-   * @returns {undefined}
-   */
-  componentWillUnmount() {
-    if (this.props.selected && this.node) {
-      this.node.focus();
     }
   }
 

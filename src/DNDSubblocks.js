@@ -37,7 +37,7 @@ export const injectDNDSubblocks = (Component) => {
     };
 
     const connectDragPreview = (element) => {
-      // Keep the element's own ref: Subblock uses it to set subblock.node.
+      // Keep any ref the element already has.
       const { ref } = element;
       return React.cloneElement(element, {
         ref: (node) => {

@@ -28,7 +28,7 @@ class Edit extends SubblocksEdit {
     }
 
     return (
-      <SubblocksWrapper node={this.node}>
+      <SubblocksWrapper>
         <Grid stackable columns="equal" verticalAlign="top">
           <Grid.Row columns={3}>
             {this.state.subblocks.map((subblock, subindex) => (
