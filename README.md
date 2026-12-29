@@ -28,10 +28,12 @@ In the `render()` function of this component, you have to:
 ```
 
 - iterate on `this.state.subblocks` to draw subblocks: all of them, in that order. `index` is the position of the subblock in that list; changing, deleting, selecting and moving a subblock all use it.
-  Every subblock needs an `id` that is unique within the block; `this.addSubblock()` sets one.
+  `this.addSubblock()` assigns a UUID v4 to each new subblock. If you create or copy subblocks yourself, give each one a stable `id` that is unique within the block.
+  Drag and drop uses `subblock-<index>` as a fallback for missing IDs, not for duplicate IDs.
 - render each subblock passing this props:
   ```jsx
   <EditBlock
+    key={subblock.id}
     data={subblock}
     index={subindex}
     selected={this.isSubblockSelected(subindex)}
@@ -81,6 +83,7 @@ class Edit extends SubblocksEdit {
         ...
         {this.state.subblocks.map((subblock, subindex) => (
           <EditBlock
+            key={subblock.id}
             data={subblock}
             index={subindex}
             selected={this.isSubblockSelected(subindex)}
