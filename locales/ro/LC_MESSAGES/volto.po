@@ -24,7 +24,7 @@ msgstr "Text ajutător pentru Descriere"
 #: examples/Sidebar
 # defaultMessage: Text Blocks
 msgid "TextBlocks"
-msgstr "Bloc text"
+msgstr "Blocuri de text"
 
 #: examples/EditBlock
 # defaultMessage: Title...
