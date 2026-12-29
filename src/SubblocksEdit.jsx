@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import move from 'lodash-move';
 import { isEqual } from 'lodash';
+import { v4 as uuid } from 'uuid';
 import { defineMessages } from 'react-intl';
 import { Button } from 'semantic-ui-react';
 
@@ -107,8 +108,7 @@ class SubblocksEdit extends Component {
 
   addSubblock = () => {
     var s = this.state.subblocks;
-    var id = new Date().getTime().toString();
-    var newBlock = { id: id };
+    const newBlock = { id: uuid() };
     s.push({});
     this.setState({
       subblocks: s,
